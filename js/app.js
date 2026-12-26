@@ -579,4 +579,16 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+const heroVideo = document.getElementById("heroVideo");
+if (heroVideo) {
+  const startAtSharpFrame = () => {
+    if (heroVideo.currentTime < 4) heroVideo.currentTime = 4.2;
+    heroVideo.play().catch(() => {});
+  };
+  heroVideo.addEventListener("loadedmetadata", startAtSharpFrame);
+  heroVideo.addEventListener("seeked", () => {
+    if (heroVideo.paused) heroVideo.play().catch(() => {});
+  });
+}
+
 applyI18n();
